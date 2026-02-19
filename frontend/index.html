@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Aqoryn AI Studio</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #0f172a, #1e3a8a);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    width: 500px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+input {
+    width: 90%;
+    padding: 12px;
+    margin: 8px;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    width: 90%;
+    padding: 12px;
+    margin: 8px;
+    border-radius: 10px;
+    border: none;
+    background: #6366f1;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #4f46e5;
+}
+
+pre {
+    background: rgba(0,0,0,0.4);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: left;
+}
+
+img {
+    max-width: 100%;
+    margin-top: 15px;
+    border-radius: 10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🚀 Aqoryn AI Studio</h1>
+
+<input id="topic" placeholder="Enter topic">
+<input id="language" placeholder="Language">
+<input id="style" placeholder="Style">
+
+<button onclick="generateScript()">Generate Script</button>
+<button onclick="generateImage()">Generate Image</button>
+<button onclick="generateVideo()">Generate Video Plan</button>
+
+<pre id="output"></pre>
+<img id="image"/>
+
+</div>
+
+<script>
+
+const API = "http://127.0.0.1:8000";
+
+async function generateScript() {
+    const res = await fetch(`${API}/generate-script`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+            topic: topic.value,
+            language: language.value,
+            style: style.value
+        })
+    });
+
+    const data = await res.json();
+    output.textContent = data.script;
+}
+
+async function generateImage() {
+    const res = await fetch(`${API}/generate-image`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ prompt: topic.value })
+    });
+
+    const data = await res.json();
+    image.src = data.image_url;
+}
+
+async function generateVideo() {
+    const res = await fetch(`${API}/generate-video`, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({ topic: topic.value })
+    });
+
+    const data = await res.json();
+    output.textContent = JSON.stringify(data, null, 2);
+}
+
+</script>
+
+</body>
+</html>
